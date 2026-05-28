@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explotación Laboral — Basta Ya</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0f0f;
+    --paper: #f5f0e8;
+    --accent: #c0392b;
+    --accent2: #e67e22;
+    --light: #faf8f4;
+    --muted: #7a7468;
+    --border: #d4cfc6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  #inicio {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 72px;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 5rem 6rem 4rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 2rem;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.2rem, 5vw, 5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 2rem;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 480px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--ink);
+    color: #fff;
+    text-decoration: none;
+    padding: 1rem 2rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: all 0.3s;
+    align-self: flex-start;
+  }
+  .hero-cta::after { content: '→'; font-size: 1rem; }
+  .hero-cta:hover { background: var(--accent); transform: translateX(4px); }
+
+  .hero-stat {
+    margin-top: 4rem;
+    display: flex;
+    gap: 3rem;
+  }
+  .stat-item { }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--ink);
+    display: block;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(192,57,43,0.4) 0%, rgba(15,15,15,0.7) 60%);
+    z-index: 1;
+  }
+
+  .hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.55;
+    mix-blend-mode: multiply;
+    display: block;
+  }
+
+  .hero-quote {
+    position: absolute;
+    bottom: 3rem;
+    right: 3rem;
+    z-index: 2;
+    text-align: right;
+    max-width: 320px;
+  }
+  .hero-quote blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.4;
+    font-style: italic;
+  }
+  .hero-quote cite {
+    display: block;
+    margin-top: 0.8rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    font-style: normal;
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 1.5rem;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+
+  .section-intro {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 4rem;
+  }
+
+  /* INFO SECTION */
+  #informacion { background: var(--paper); }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+    border: 2px solid var(--border);
+  }
+
+  .info-card {
+    background: var(--light);
+    padding: 2.5rem;
+    transition: background 0.3s;
+  }
+  .info-card:hover { background: #fff; }
+
+  .info-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: var(--ink);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .info-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.8rem;
+  }
+
+  .info-card p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* TIPOS SECTION */
+  #tipos {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  #tipos .section-label { color: var(--accent); }
+  #tipos h2 { color: #fff; }
+  #tipos .section-intro { color: rgba(255,255,255,0.5); }
+
+  .tipos-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .tipo-item {
+    display: grid;
+    grid-template-columns: 80px 1fr 1fr;
+    align-items: center;
+    gap: 3rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .tipo-item:hover { padding-left: 1.5rem; }
+  .tipo-item:hover .tipo-num { color: var(--accent); }
+
+  .tipo-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.15);
+    transition: color 0.3s;
+    line-height: 1;
+  }
+
+  .tipo-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .tipo-desc {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* IMPACTO */
+  #impacto {
+    background: var(--light);
+  }
+
+  .impact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .impact-text h2 { margin-bottom: 1.5rem; }
+
+  .impact-text p {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+
+  .impact-points {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .impact-point {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    border-left: 3px solid var(--accent);
+    background: var(--paper);
+  }
+
+  .impact-point strong {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+    letter-spacing: 0.02em;
+  }
+
+  .impact-point span {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .impact-visual {
+    position: relative;
+  }
+
+  .big-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 9rem;
+    font-weight: 900;
+    color: var(--paper);
+    line-height: 1;
+    position: relative;
+  }
+
+  .big-number::after {
+    content: attr(data-label);
+    position: absolute;
+    bottom: -1rem;
+    left: 0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .visual-facts {
+    margin-top: 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .fact {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .fact-bar-wrap {
+    flex: 1;
+    height: 4px;
+    background: var(--border);
+  }
+
+  .fact-bar {
+    height: 100%;
+    background: var(--accent);
+    transition: width 1s ease;
+  }
+
+  .fact-info {
+    width: 220px;
+  }
+
+  .fact-info strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+    display: block;
+  }
+
+  .fact-info span {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ACCION */
+  #ayuda { background: var(--paper); }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border: 2px solid var(--border);
+    margin-top: 1rem;
+  }
+
+  .step-card {
+    background: var(--light);
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s, transform 0.3s;
+  }
+
+  .step-card:hover {
+    background: var(--ink);
+    transform: translateY(-4px);
+  }
+
+  .step-card:hover .step-num,
+  .step-card:hover h3,
+  .step-card:hover p { color: #fff; }
+
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    transition: color 0.3s;
+  }
+
+  .step-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.8rem;
+    transition: color 0.3s;
+  }
+
+  .step-card p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+    transition: color 0.3s;
+  }
+
+  /* MANIFESTO */
+  #manifesto {
+    background: var(--accent);
+    color: #fff;
+    text-align: center;
+    padding: 8rem 4rem;
+  }
+
+  .manifesto-inner { max-width: 800px; margin: 0 auto; }
+
+  .manifesto-inner blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.2;
+    font-style: italic;
+    margin-bottom: 2rem;
+  }
+
+  .manifesto-inner cite {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    font-style: normal;
+  }
+
+  /* CONTACTO */
+  #contacto { background: var(--light); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .contact-info h2 { margin-bottom: 1.5rem; }
+  .contact-info p {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 2rem;
+  }
+
+  .contact-resources {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .resource-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s;
+  }
+
+  .resource-link:hover {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+
+  .resource-link span { font-size: 1rem; }
+
+  .contact-form { }
+
+  .form-group { margin-bottom: 1.5rem; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--ink); }
+
+  .form-group textarea { resize: none; height: 120px; }
+
+  .form-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .form-submit::after { content: '→'; }
+  .form-submit:hover { background: var(--accent); }
+
+  .form-success {
+    display: none;
+    padding: 1.5rem;
+    background: #d4edda;
+    border-left: 3px solid #28a745;
+    color: #155724;
+    font-size: 0.9rem;
+    margin-top: 1rem;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.5);
+    padding: 2.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  footer p { font-size: 0.78rem; letter-spacing: 0.05em; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .hero-left > * { opacity: 0; animation: fadeUp 0.7s ease forwards; }
+  .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-left > *:nth-child(2) { animation-delay: 0.25s; }
+  .hero-left > *:nth-child(3) { animation-delay: 0.4s; }
+  .hero-left > *:nth-child(4) { animation-delay: 0.55s; }
+  .hero-left > *:nth-child(5) { animation-delay: 0.7s; }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    #inicio { grid-template-columns: 1fr; }
+    .hero-right { min-height: 300px; }
+    .hero-left { padding: 4rem 2rem; }
+    section { padding: 4rem 2rem; }
+    .info-grid, .steps-grid { grid-template-columns: 1fr; }
+    .tipos-list .tipo-item { grid-template-columns: 60px 1fr; }
+    .tipo-desc { display: none; }
+    .impact-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#inicio">Explotación Laboral</a>
+  <ul class="nav-links">
+    <li><a href="#informacion">Información</a></li>
+    <li><a href="#tipos">Tipos</a></li>
+    <li><a href="#impacto">Impacto</a></li>
+    <li><a href="#ayuda">Qué Hacer</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="inicio">
+  <div class="hero-left">
+    <span class="hero-tag">Concientización Social</span>
+    <h1>La explotación laboral <em>debe terminar.</em></h1>
+    <p class="hero-desc">Miles de personas sufren abusos, salarios injustos y condiciones inhumanas cada día. Es momento de conocer, denunciar y actuar.</p>
+    <a href="#informacion" class="hero-cta">Conocer más</a>
+    <div class="hero-stat">
+      <div class="stat-item">
+        <span class="stat-number">160M</span>
+        <span class="stat-label">Niños en trabajo infantil</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">25M</span>
+        <span class="stat-label">Personas en trabajo forzado</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a0a0a 0%,#3d1010 40%,#0f0f0f 100%);display:flex;align-items:center;justify-content:center;">
+      <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg" style="width:80%;max-width:400px;opacity:0.9">
+        <!-- Abstract figure under pressure/chains -->
+        <circle cx="250" cy="120" r="40" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+        <circle cx="250" cy="120" r="25" fill="rgba(192,57,43,0.3)" stroke="rgba(192,57,43,0.6)" stroke-width="1.5"/>
+        <!-- Body -->
+        <line x1="250" y1="145" x2="250" y2="240" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+        <!-- Arms weighted down -->
+        <line x1="250" y1="175" x2="190" y2="220" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+        <line x1="250" y1="175" x2="310" y2="220" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+        <!-- Weights -->
+        <rect x="170" y="215" width="40" height="20" rx="2" fill="rgba(192,57,43,0.4)" stroke="rgba(192,57,43,0.7)" stroke-width="1"/>
+        <rect x="290" y="215" width="40" height="20" rx="2" fill="rgba(192,57,43,0.4)" stroke="rgba(192,57,43,0.7)" stroke-width="1"/>
+        <!-- Chain lines -->
+        <path d="M250,60 L250,80" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="3,3"/>
+        <!-- Chains from arms -->
+        <path d="M190,220 L190,310" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="3,3"/>
+        <path d="M310,220 L310,310" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="3,3"/>
+        <!-- Big text -->
+        <text x="250" y="360" text-anchor="middle" fill="rgba(192,57,43,0.25)" font-size="80" font-weight="900" font-family="serif">BASTA</text>
+        <!-- Circular ring of dots -->
+        <circle cx="250" cy="120" r="55" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="20" stroke-dasharray="5,10"/>
+      </svg>
+    </div>
+    <div class="hero-quote">
+      <blockquote>"Un trabajo digno es un derecho, no un privilegio."</blockquote>
+      <cite>— OIT, Organización Internacional del Trabajo</cite>
+    </div>
+  </div>
+</section>
+
+<!-- INFORMACIÓN -->
+<section id="informacion">
+  <div class="section-label">¿Qué es?</div>
+  <h2 class="reveal">La explotación laboral en palabras simples</h2>
+  <p class="section-intro reveal">Es cuando una persona trabaja en condiciones injustas, peligrosas o sin recibir un trato digno. No es solo un problema económico — afecta la salud, la familia y la dignidad humana.</p>
+
+  <div class="info-grid">
+    <div class="info-card reveal">
+      <div class="info-icon">⏱</div>
+      <h3>Jornadas excesivas</h3>
+      <p>Trabajar demasiadas horas sin descanso destruye la salud física y mental. La ley protege el derecho a un horario justo y a días libres.</p>
+    </div>
+    <div class="info-card reveal">
+      <div class="info-icon">💰</div>
+      <h3>Salarios injustos</h3>
+      <p>Muchas personas reciben pagos por debajo del mínimo legal por trabajos pesados y peligrosos. El salario digno es un derecho fundamental.</p>
+    </div>
+    <div class="info-card reveal">
+      <div class="info-icon">🚫</div>
+      <h3>Maltrato y abuso</h3>
+      <p>Insultos, amenazas y humillaciones son formas de violencia laboral. Ningún trabajo justifica el trato indigno hacia un ser humano.</p>
+    </div>
+    <div class="info-card reveal">
+      <div class="info-icon">📋</div>
+      <h3>Sin contrato ni derechos</h3>
+      <p>Trabajar sin contrato escrito deja al trabajador sin protección legal ni acceso a beneficios de ley como vacaciones o seguro médico.</p>
+    </div>
+    <div class="info-card reveal">
+      <div class="info-icon">⚠️</div>
+      <h3>Condiciones peligrosas</h3>
+      <p>Exponer a trabajadores a riesgos sin equipos de seguridad es una violación grave de sus derechos y puede costarles la vida.</p>
+    </div>
+    <div class="info-card reveal">
+      <div class="info-icon">🔒</div>
+      <h3>Trabajo forzado</h3>
+      <p>Obligar a alguien a trabajar bajo amenazas, deudas fabricadas o confiscación de documentos es una forma moderna de esclavitud.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TIPOS -->
+<section id="tipos">
+  <div class="section-label">Formas de explotación</div>
+  <h2 class="reveal">Tipos de explotación laboral</h2>
+  <p class="section-intro reveal">Estas situaciones afectan a millones de trabajadores alrededor del mundo, muchas veces en silencio y sin denuncia.</p>
+
+  <div class="tipos-list">
+    <div class="tipo-item reveal">
+      <span class="tipo-num">01</span>
+      <span class="tipo-title">Trabajo infantil</span>
+      <p class="tipo-desc">Niños y niñas obligados a trabajar en lugar de estudiar, privándoles de su infancia, educación y futuro. Afecta a 160 millones de menores en el mundo.</p>
+    </div>
+    <div class="tipo-item reveal">
+      <span class="tipo-num">02</span>
+      <span class="tipo-title">Trabajo doméstico no remunerado</span>
+      <p class="tipo-desc">Empleadas del hogar sin salario, libertad de movimiento ni días de descanso. Una forma de explotación frecuentemente invisible y silenciada.</p>
+    </div>
+    <div class="tipo-item reveal">
+      <span class="tipo-num">03</span>
+      <span class="tipo-title">Trabajo forzado y trata laboral</span>
+      <p class="tipo-desc">Personas captadas con engaños y sometidas a condiciones de esclavitud. Una de las violaciones de derechos humanos más graves del mundo actual.</p>
+    </div>
+    <div class="tipo-item reveal">
+      <span class="tipo-num">04</span>
+      <span class="tipo-title">Precarización laboral</span>
+      <p class="tipo-desc">Contratos temporales, salarios miserables y despidos injustificados que mantienen a los trabajadores en constante vulnerabilidad e inseguridad.</p>
+    </div>
+    <div class="tipo-item reveal">
+      <span class="tipo-num">05</span>
+      <span class="tipo-title">Acoso y violencia laboral</span>
+      <p class="tipo-desc">El mobbing, acoso sexual y la violencia psicológica en el trabajo generan daños graves en la salud mental y emocional de las víctimas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACTO -->
+<section id="impacto">
+  <div class="impact-grid">
+    <div class="impact-text">
+      <div class="section-label">El costo humano</div>
+      <h2 class="reveal">¿Cómo afecta a las personas?</h2>
+      <p class="reveal">La explotación laboral no es solo injusta económicamente: destruye vidas. Genera enfermedades físicas y mentales, rompe familias y perpetúa la pobreza generación tras generación.</p>
+      <p class="reveal">Quienes sufren estas condiciones a menudo no denuncian por miedo a perder su empleo, por desconocimiento de sus derechos o porque el sistema no les protege lo suficiente.</p>
+
+      <div class="impact-points">
+        <div class="impact-point reveal">
+          <div>
+            <strong>Salud física deteriorada</strong>
+            <span>Lesiones, enfermedades crónicas y agotamiento extremo por condiciones insalubres y jornadas excesivas.</span>
+          </div>
+        </div>
+        <div class="impact-point reveal">
+          <div>
+            <strong>Daño psicológico severo</strong>
+            <span>Ansiedad, depresión y estrés postraumático son consecuencias frecuentes del maltrato y la presión laboral constante.</span>
+          </div>
+        </div>
+        <div class="impact-point reveal">
+          <div>
+            <strong>Pobreza y exclusión social</strong>
+            <span>Salarios insuficientes condenan a las familias a la pobreza y cortan el acceso a educación, salud y vivienda digna.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="impact-visual">
+      <div class="big-number reveal" data-label="Millones afectados globalmente">160M</div>
+      <div class="visual-facts">
+        <div class="fact reveal">
+          <div class="fact-info">
+            <strong>Trabajo infantil</strong>
+            <span>160M de niños trabajando en el mundo</span>
+          </div>
+          <div class="fact-bar-wrap">
+            <div class="fact-bar" style="width:85%"></div>
+          </div>
+        </div>
+        <div class="fact reveal">
+          <div class="fact-info">
+            <strong>Trabajo forzado</strong>
+            <span>25M de personas atrapadas</span>
+          </div>
+          <div class="fact-bar-wrap">
+            <div class="fact-bar" style="width:55%"></div>
+          </div>
+        </div>
+        <div class="fact reveal">
+          <div class="fact-info">
+            <strong>Salarios por debajo del mínimo</strong>
+            <span>1 de cada 5 trabajadores</span>
+          </div>
+          <div class="fact-bar-wrap">
+            <div class="fact-bar" style="width:70%"></div>
+          </div>
+        </div>
+        <div class="fact reveal">
+          <div class="fact-info">
+            <strong>Sin contrato formal</strong>
+            <span>Más del 60% en economías informales</span>
+          </div>
+          <div class="fact-bar-wrap">
+            <div class="fact-bar" style="width:90%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AYUDA -->
+<section id="ayuda">
+  <div class="section-label">Acción concreta</div>
+  <h2 class="reveal">¿Qué puedes hacer?</h2>
+  <p class="section-intro reveal">Todos podemos contribuir a crear un entorno laboral más justo. Aquí te explicamos cómo.</p>
+
+  <div class="steps-grid">
+    <div class="step-card reveal">
+      <div class="step-num">01</div>
+      <h3>Infórmate</h3>
+      <p>Aprende a reconocer situaciones de explotación laboral. Conoce tus derechos y los de quienes te rodean. La información es poder.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">02</div>
+      <h3>Denuncia</h3>
+      <p>Reporta abusos a organizaciones laborales o autoridades. En la mayoría de países existen mecanismos de denuncia confidencial.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">03</div>
+      <h3>Apoya</h3>
+      <p>Ayuda a las personas afectadas, escúchalas y comparte información útil. El apoyo de la comunidad marca una diferencia real.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">04</div>
+      <h3>Concientiza</h3>
+      <p>Habla del problema en tu entorno. Comparte en redes sociales. Apoya organizaciones que luchan por los derechos laborales.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section id="manifesto">
+  <div class="manifesto-inner">
+    <blockquote>"Un trabajo digno es un derecho, no un privilegio. Nadie debería sufrir para ganarse la vida."</blockquote>
+    <cite>— Declaración Universal de los Derechos Humanos, Artículo 23</cite>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="section-label">Recursos y ayuda</div>
+      <h2 class="reveal">¿Necesitas ayuda o quieres reportar?</h2>
+      <p class="reveal">Si tú o alguien que conoces está viviendo una situación de explotación laboral, hay organizaciones que pueden ayudar. No estás solo/a.</p>
+      <div class="contact-resources reveal">
+        <a class="resource-link" href="https://www.ilo.org" target="_blank">
+          OIT — Organización Internacional del Trabajo <span>↗</span>
+        </a>
+        <a class="resource-link" href="https://www.ohchr.org" target="_blank">
+          ONU Derechos Humanos <span>↗</span>
+        </a>
+        <a class="resource-link" href="https://www.walkfree.org" target="_blank">
+          Walk Free — Contra la Esclavitud Moderna <span>↗</span>
+        </a>
+        <a class="resource-link" href="#" target="_blank">
+          Ministerio de Trabajo de tu país <span>↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-form reveal">
+      <div class="section-label">Formulario</div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;margin-bottom:1.5rem;">Comparte tu historia</h3>
+      <div class="form-group">
+        <label>Tu nombre (opcional)</label>
+        <input type="text" placeholder="Puedes mantenerte anónimo/a">
+      </div>
+      <div class="form-group">
+        <label>Tipo de situación</label>
+        <select>
+          <option>Salario injusto o no pagado</option>
+          <option>Jornadas excesivas</option>
+          <option>Maltrato o acoso laboral</option>
+          <option>Trabajo sin contrato</option>
+          <option>Trabajo infantil</option>
+          <option>Otra situación</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Cuéntanos qué pasó</label>
+        <textarea placeholder="Describe la situación. Tu testimonio puede ayudar a otros."></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm()">Enviar testimonio</button>
+      <div class="form-success" id="successMsg">✓ Gracias por compartir. Tu voz importa y puede ayudar a otros.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a class="footer-logo" href="#inicio">Explotación Laboral</a>
+  <p>© 2026 Explotación Laboral | Página de concientización social</p>
+  <p>Por un trabajo digno para todos</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Form submit
+  function submitForm() {
+    const msg = document.getElementById('successMsg');
+    msg.style.display = 'block';
+    setTimeout(() => { msg.style.display = 'none'; }, 5000);
+  }
+
+  // Smooth nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
